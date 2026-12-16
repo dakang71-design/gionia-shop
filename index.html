@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>지오니아 (GIONIA)</title>
+<style>
+  :root{
+    --bg:#FAF5EC;
+    --paper:#FFFDF8;
+    --paper-2:#F4EDE2;
+    --ink:#1E1915;
+    --ink-2:#5A4E43;
+    --ink-3:#867A6C;
+    --line:#E3D8C6;
+    --line-strong:#CDBEA6;
+    --plum:#7A2F4E;
+    --plum-ink:#FFf7fa;
+    --plum-soft:#F4E5EA;
+    --brass:#A08050;
+    --best:#7A2F4E;
+    --new:#3C6A57;
+    --shadow:0 18px 40px -24px rgba(60,42,26,.45);
+    --head-bg:rgba(250,245,236,.9);
+    --soft-bg:rgba(255,253,248,.86);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131010;
+      --paper:#1D1917;
+      --paper-2:#262120;
+      --ink:#F8F2E8;
+      --ink-2:#CFC3B5;
+      --ink-3:#9E9284;
+      --line:#352D28;
+      --line-strong:#4A4038;
+      --plum:#E7A2BB;
+      --plum-ink:#2A1119;
+      --plum-soft:#3A2530;
+      --brass:#D6B279;
+      --best:#E7A2BB;
+      --new:#8FC9B3;
+      --shadow:0 20px 44px -22px rgba(0,0,0,.85);
+      --head-bg:rgba(19,16,16,.9);
+      --soft-bg:rgba(29,25,23,.86);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    font-size:17px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(env(safe-area-inset-bottom) + 96px);
+  }
+  body.locked{overflow:hidden}
+  img{max-width:100%;display:block}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 16px}
+  @media (min-width:700px){ .wrap{padding:0 26px} }
+
+  /* ---------- notice ---------- */
+  .notice{
+    background:var(--plum);
+    color:var(--plum-ink);
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    padding:11px 16px calc(11px + 0px);
+    text-align:center;
+  }
+  .notice b{font-weight:800}
+  .notice .dot{opacity:.6;margin:0 8px}
+
+  /* ---------- header ---------- */
+  header.site{
+    background:var(--bg);
+    border-bottom:0;
+  }
+  .tabsbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--head-bg);
+    backdrop-filter:saturate(1.2) blur(14px);
+    -webkit-backdrop-filter:saturate(1.2) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:16px 0 12px}
+  .brand{display:flex;flex-direction:column;gap:3px;text-decoration:none;min-width:0;flex:1}
+  .brand .ko{
+    font-family:'Hahmlet','Pretendard',serif;
+    font-weight:700;font-size:31px;line-height:1.05;letter-spacing:-0.02em;
+  }
+  .brand .en{
+    font-family:'Bodoni Moda','Hahmlet',serif;
+    font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .head-actions{display:flex;gap:8px;align-items:center;flex:none}
+  .icon-btn{
+    position:relative;display:flex;align-items:center;gap:6px;
+    height:46px;padding:0 12px;border-radius:999px;
+    border:1px solid var(--line-strong);background:var(--paper);
+    font-size:15px;font-weight:700;color:var(--ink);
+  }
+  .icon-btn .n{
+    min-width:22px;height:22px;padding:0 6px;border-radius:999px;
+    background:var(--plum);color:var(--plum-ink);
+    font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .icon-btn .n.zero{background:var(--paper-2);color:var(--ink-3)}
+  .icon-btn[aria-pressed="true"]{border-color:var(--plum);background:var(--plum-soft)}
+  .icon-btn svg{display:block}
+
+  .search{position:relative;padding-bottom:12px}
+  .search input{
+    width:100%;height:52px;border-radius:14px;
+    border:1px solid var(--line-strong);background:var(--paper);
+    color:var(--ink);font-size:17px;padding:0 46px 0 46px;
+  }
+  .search input::placeholder{color:var(--ink-3);font-size:16px}
+  .search .mag{position:absolute;left:15px;top:16px;color:var(--ink-3)}
+  .search .clear{
+    position:absolute;right:8px;top:6px;width:40px;height:40px;border-radius:999px;
+    font-size:20px;color:var(--ink-3);display:none;align-items:center;justify-content:center;
+  }
+  .search.has-q .clear{display:flex}
+
+  .tabsbar-in{display:flex;align-items:center;gap:8px}
+  .tabs-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;flex:1;min-width:0}
+  .tabs-scroll::-webkit-scrollbar{display:none}
+  .bar-cart{
+    position:relative;flex:none;width:46px;height:46px;border-radius:12px;
+    border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .bar-cart .bc{
+    position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;
+    background:var(--plum);color:var(--plum-ink);font-size:12px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .bar-cart .bc.zero{background:var(--paper-2);color:var(--ink-3)}
+  .tabs{display:flex;gap:8px;padding:9px 0 10px;min-width:max-content}
+  .tab{
+    height:46px;padding:0 18px;border-radius:999px;white-space:nowrap;
+    border:1px solid var(--line-strong);background:transparent;
+    font-size:16px;font-weight:700;color:var(--ink-2);
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .tab .c{font-size:14px;font-weight:700;color:var(--ink-3)}
+  .tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .tab[aria-pressed="true"] .c{color:var(--bg);opacity:.7}
+
+  /* ---------- hero ---------- */
+  .hero{padding:26px 0 6px}
+  .hero .eyebrow{
+    font-family:'Bodoni Moda','Pretendard',serif;
+    font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);font-weight:600;
+  }
+  .hero h1{
+    font-family:'Hahmlet','Pretendard',serif;
+    font-size:26px;line-height:1.35;margin:8px 0 8px;font-weight:700;letter-spacing:-0.02em;
+  }
+  .hero p{margin:0;color:var(--ink-2);font-size:16px;max-width:52ch}
+  .rule{display:flex;align-items:center;gap:12px;margin:22px 0 14px}
+  .rule .line{flex:1;height:1px;background:var(--line-strong)}
+  .rule .txt{font-size:14px;font-weight:700;color:var(--ink-3);letter-spacing:.02em;white-space:nowrap}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 0 16px}
+  .count{font-size:15px;color:var(--ink-2);font-weight:600}
+  .count b{color:var(--ink);font-weight:800}
+  .sorts{display:flex;gap:6px;flex-wrap:wrap}
+  .sort{
+    height:40px;padding:0 14px;border-radius:10px;font-size:15px;font-weight:700;
+    color:var(--ink-2);border:1px solid transparent;background:var(--paper-2);
+  }
+  .sort[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:transparent}
+
+  /* ---------- grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding-bottom:8px}
+  @media (min-width:700px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px} }
+  @media (min-width:1040px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+
+  .card{position:relative;display:flex;flex-direction:column;min-width:0}
+  .shot{
+    display:block;position:relative;border-radius:14px;overflow:hidden;background:var(--paper-2);
+    border:1px solid var(--line);
+    box-shadow:inset 0 0 0 1px rgba(255,253,248,.55);
+  }
+  .shot img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s ease}
+  .card:active .shot img{transform:scale(1.02)}
+  .card-hit{display:block;width:100%;text-align:left}
+  .badge{
+    position:absolute;left:9px;top:9px;z-index:2;
+    padding:4px 9px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.06em;
+    background:var(--paper);color:var(--best);border:1px solid var(--best);
+  }
+  .badge.new{color:var(--new);border-color:var(--new)}
+  .wish{
+    position:absolute;right:7px;top:7px;z-index:3;
+    width:44px;height:44px;border-radius:999px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--soft-bg);
+    color:var(--ink-2);border:1px solid var(--line);
+    backdrop-filter:blur(4px);
+  }
+  .wish svg{width:22px;height:22px}
+  .wish .fill{opacity:0;transition:opacity .15s}
+  .wish[aria-pressed="true"]{color:#C0392B;border-color:#E3A9A2}
+  @media (prefers-color-scheme: dark){ .wish[aria-pressed="true"]{color:#F2807A;border-color:#6B3A36} }
+  .wish[aria-pressed="true"] .fill{opacity:1}
+  .meta{padding:11px 2px 0}
+  .cat{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.04em}
+  .name{
+    font-size:17px;font-weight:700;line-height:1.36;margin:3px 0 6px;letter-spacing:-0.01em;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .price{font-size:20px;font-weight:800;letter-spacing:-0.02em}
+  .price .won{font-size:16px;font-weight:700;margin-left:1px}
+
+  .empty{
+    text-align:center;padding:56px 20px;color:var(--ink-2);
+    border:1px dashed var(--line-strong);border-radius:18px;background:var(--paper);
+  }
+  .empty h3{font-family:'Hahmlet',serif;font-size:20px;margin:0 0 8px;color:var(--ink)}
+  .empty p{margin:0 0 16px;font-size:16px}
+
+  footer.site{
+    margin-top:44px;border-top:1px solid var(--line);padding:26px 0 10px;color:var(--ink-3);font-size:14px;line-height:1.7;
+  }
+  footer.site b{color:var(--ink-2)}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:0 22px;border-radius:12px;font-size:17px;font-weight:800;letter-spacing:-0.01em;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--plum);color:var(--plum-ink)}
+  .btn-primary:disabled{opacity:.45}
+  .btn-line{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+  .btn-ghost{background:var(--paper-2);color:var(--ink)}
+  .btn-block{width:100%}
+
+  /* ---------- scrim + sheets ---------- */
+  .scrim{
+    position:fixed;inset:0;z-index:40;background:rgba(20,12,8,.45);
+    backdrop-filter:blur(2px);opacity:0;transition:opacity .22s ease;
+  }
+  .scrim.on{opacity:1}
+
+  .sheet{
+    position:fixed;z-index:50;left:0;right:0;bottom:0;
+    max-height:92vh;display:flex;flex-direction:column;
+    background:var(--paper);border-radius:22px 22px 0 0;
+    box-shadow:var(--shadow);
+    transform:translateY(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  .sheet.on{transform:translateY(0)}
+  @media (min-width:820px){
+    .sheet{
+      left:50%;right:auto;bottom:auto;top:50%;width:min(940px,92vw);
+      max-height:88vh;border-radius:22px;transform:translate(-50%,-46%) scale(.98);opacity:0;
+      transition:transform .24s ease,opacity .24s ease;
+    }
+    .sheet.on{transform:translate(-50%,-50%) scale(1);opacity:1}
+  }
+  .sheet-head{
+    display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:var(--paper);border-radius:22px 22px 0 0;z-index:2;
+  }
+  .sheet-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-0.02em}
+  .sheet-head .sub{font-size:14px;color:var(--ink-3);font-weight:600}
+  .x-btn{
+    margin-left:auto;width:44px;height:44px;border-radius:999px;background:var(--paper-2);
+    display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--ink-2);flex:none;
+  }
+  .grabber{width:44px;height:5px;border-radius:999px;background:var(--line-strong);margin:9px auto 0}
+
+  /* detail */
+  .detail-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 20px;flex:1;min-height:0}
+  .detail-grid{display:flex;flex-direction:column}
+  @media (min-width:820px){ .detail-grid{flex-direction:row;align-items:flex-start} }
+  .detail-shot{position:relative;background:var(--paper-2)}
+  @media (min-width:820px){ .detail-shot{width:46%;flex:none;padding:18px 0 18px 18px} }
+  .detail-shot img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:0}
+  @media (min-width:820px){ .detail-shot img{border-radius:14px;border:1px solid var(--line)} }
+  .detail-shot .badge{left:14px;top:14px;font-size:13px;padding:5px 11px}
+  @media (min-width:820px){ .detail-shot .badge{left:28px;top:28px} }
+  .detail-info{padding:20px 18px 0;flex:1;min-width:0}
+  .detail-info .cat{font-size:14px}
+  .detail-info h3{
+    font-family:'Hahmlet','Pretendard',serif;
+    font-size:23px;line-height:1.35;margin:6px 0 10px;font-weight:700;letter-spacing:-0.02em;
+  }
+  .detail-info .dprice{font-size:26px;font-weight:800;letter-spacing:-0.02em}
+  .detail-info .desc{font-size:16px;color:var(--ink-2);margin:14px 0 0;line-height:1.62}
+  .specs{margin:14px 0 0;padding:0;list-style:none;font-size:15px;color:var(--ink-3);line-height:1.7}
+  .specs li{position:relative;padding-left:13px}
+  .specs li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--line-strong)}
+  .opt{margin-top:20px}
+  .opt-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:15px;font-weight:800;margin-bottom:9px}
+  .opt-label .picked{font-weight:600;color:var(--ink-3);font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    min-height:46px;padding:0 16px;border-radius:10px;font-size:16px;font-weight:700;
+    border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);
+  }
+  .chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+  .qty-row{display:flex;align-items:center;gap:14px;margin-top:20px}
+  .stepper{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden}
+  .stepper button{width:50px;height:50px;font-size:22px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center}
+  .stepper .v{min-width:52px;text-align:center;font-size:18px;font-weight:800}
+  .qty-row .sum{margin-left:auto;font-size:16px;color:var(--ink-2);font-weight:700}
+  .qty-row .sum b{font-size:20px;color:var(--ink);font-weight:800}
+  .detail-actions{
+    position:sticky;bottom:0;margin-top:22px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    display:flex;gap:10px;
+  }
+  .detail-actions .wish2{
+    width:56px;height:54px;flex:none;border-radius:12px;border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;color:var(--ink-2);
+  }
+  .detail-actions .wish2 svg{width:24px;height:24px}
+  .detail-actions .wish2[aria-pressed="true"]{color:#C0392B;border-color:#E3A9A2;background:var(--plum-soft)}
+  .detail-actions .wish2[aria-pressed="true"] svg path{fill:currentColor}
+  .detail-actions .btn-block{flex:1;min-width:0}
+
+  /* cart drawer */
+  .drawer{
+    position:fixed;z-index:50;left:0;right:0;bottom:0;top:auto;
+    height:88vh;display:flex;flex-direction:column;
+    background:var(--paper);border-radius:22px 22px 0 0;box-shadow:var(--shadow);
+    transform:translateY(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  .drawer.on{transform:translateY(0)}
+  @media (min-width:820px){
+    .drawer{top:0;left:auto;right:0;width:min(440px,92vw);height:100%;border-radius:0;
+      transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+    .drawer.on{transform:translateX(0)}
+    .drawer .sheet-head{border-radius:0}
+    .grabber{display:none}
+  }
+  .drawer-body{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;padding:16px 16px 8px}
+  .citem{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .citem:first-child{padding-top:4px}
+  .citem img{width:74px;height:92px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none;background:var(--paper-2)}
+  .citem .ci-main{flex:1;min-width:0}
+  .citem .ci-name{font-size:16px;font-weight:700;line-height:1.35;margin:0 0 4px}
+  .citem .ci-opt{font-size:14px;color:var(--ink-3);margin:0 0 8px}
+  .citem .ci-bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .mini-step{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:9px}
+  .mini-step button{width:40px;height:38px;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+  .mini-step .v{min-width:34px;text-align:center;font-size:16px;font-weight:800}
+  .citem .ci-price{margin-left:auto;font-size:17px;font-weight:800;white-space:nowrap}
+  .ci-del{font-size:14px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+  .cart-empty{text-align:center;padding:40px 10px;color:var(--ink-2)}
+  .cart-empty .em{font-family:'Hahmlet',serif;font-size:20px;color:var(--ink);margin-bottom:8px}
+  .summary{border-top:1px solid var(--line);padding:16px 0 4px;margin-top:6px}
+  .srow{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;color:var(--ink-2);padding:7px 0}
+  .srow .v{font-weight:700;color:var(--ink)}
+  .srow.total{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font-size:17px}
+  .srow.total .v{font-size:23px;font-weight:800;letter-spacing:-0.02em}
+  .ship-hint{font-size:14px;color:var(--brass);font-weight:700;margin:2px 0 0}
+  .drawer-foot{padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
+  .foot-note{font-size:13px;color:var(--ink-3);text-align:center;margin:10px 0 0;line-height:1.5}
+
+  /* order done */
+  .done{text-align:center;padding:26px 4px 8px}
+  .done .tick{
+    width:74px;height:74px;border-radius:50%;margin:0 auto 16px;
+    background:var(--plum-soft);color:var(--plum);display:flex;align-items:center;justify-content:center;
+  }
+  .done h3{font-family:'Hahmlet',serif;font-size:22px;margin:0 0 8px;font-weight:700}
+  .done .no{font-family:'JetBrains Mono','Pretendard',monospace;font-size:15px;letter-spacing:.04em;color:var(--ink-2);margin:0 0 6px}
+  .done .note{font-size:14px;color:var(--ink-3);margin:0 auto 18px;max-width:34ch;line-height:1.6}
+  .done-list{text-align:left;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:16px}
+  .done-list .dl{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0;color:var(--ink-2)}
+  .done-list .dl b{color:var(--ink);font-weight:700}
+  .done-actions{display:flex;flex-direction:column;gap:10px}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 108px);
+    transform:translate(-50%,14px);z-index:60;
+    background:var(--ink);color:var(--bg);
+    padding:13px 20px;border-radius:999px;font-size:16px;font-weight:700;
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+    max-width:88vw;text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* fixed cart bar */
+  .cartbar{
+    position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:35;
+    display:none;align-items:center;gap:12px;
+    background:var(--ink);color:var(--bg);
+    border-radius:16px;padding:10px 10px 10px 18px;box-shadow:var(--shadow);
+  }
+  .cartbar.on{display:flex}
+  @media (min-width:820px){ .cartbar{left:auto;right:24px;max-width:420px} }
+  .cartbar .cb-count{font-size:14px;font-weight:700;opacity:.75}
+  .cartbar .cb-total{font-size:19px;font-weight:800;letter-spacing:-0.02em}
+  .cartbar button{
+    margin-left:auto;background:var(--bg);color:var(--ink);border-radius:11px;
+    height:46px;padding:0 16px;font-size:16px;font-weight:800;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="notice" role="status">
+  <b>5만원 이상 구매 시 무료배송</b><span class="dot">·</span>평일 오후 2시 이전 주문은 당일 발송
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <div class="head-top">
+      <a class="brand" href="#top" aria-label="지오니아 홈">
+        <span class="ko">지오니아</span>
+        <span class="en">GIONIA · Select Shop</span>
+      </a>
+      <div class="head-actions">
+        <button class="icon-btn" id="wishBtn" aria-pressed="false" aria-label="찜한 상품만 보기">
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 20.4C12 20.4 3.6 15.1 3.6 9.1C3.6 6 6 3.7 8.7 3.7C10.3 3.7 11.4 4.5 12 5.4C12.6 4.5 13.7 3.7 15.3 3.7C18 3.7 20.4 6 20.4 9.1C20.4 15.1 12 20.4 12 20.4Z" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+          <span class="n zero" id="wishCount">0</span>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="장바구니 열기">
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <span class="n zero" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="search" id="searchWrap">
+      <svg class="mag" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" inputmode="search" placeholder="상품명으로 찾아보기 (예: 곰인형, 니트, 머플러)" aria-label="상품 검색">
+      <button class="clear" id="qClear" aria-label="검색어 지우기">×</button>
+    </div>
+  </div>
+</header>
+
+<section class="wrap hero" id="top">
+  <div class="eyebrow">Winter Selection 2026</div>
+  <h1>포근한 겨울, 지오니아 셀렉션</h1>
+  <p>옷과 인형, 작은 액세서리까지 20가지. 하나씩 골라 담아 보세요.</p>
+</section>
+
+<nav class="tabsbar" aria-label="카테고리">
+  <div class="wrap tabsbar-in">
+    <div class="tabs-scroll">
+      <div class="tabs" id="tabs" role="group" aria-label="카테고리"></div>
+    </div>
+    <button class="bar-cart" id="barCart" aria-label="장바구니 열기">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span class="bc zero" id="barCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="rule"><span class="line"></span><span class="txt">전체 상품</span><span class="line"></span></div>
+
+  <div class="toolbar">
+    <div class="count" id="count">총 <b>20</b>개 상품</div>
+    <div class="sorts" role="group" aria-label="정렬">
+      <button class="sort" data-sort="rec" aria-pressed="true">추천순</button>
+      <button class="sort" data-sort="low" aria-pressed="false">낮은 가격순</button>
+      <button class="sort" data-sort="high" aria-pressed="false">높은 가격순</button>
+    </div>
+  </div>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <footer class="site">
+    <div><b>지오니아 · GIONIA</b> — 옷, 인형, 액세서리를 고르는 작은 셀렉트 숍</div>
+    <div>문의는 단무지에게 말씀해 주세요. 이 화면은 미리보기용 쇼핑몰입니다.</div>
+  </footer>
+</main>
+
+<div class="cartbar" id="cartbar">
+  <div>
+    <div class="cb-count" id="cbCount">0개 담음</div>
+    <div class="cb-total" id="cbTotal">0원</div>
+  </div>
+  <button id="cbOpen">장바구니 보기</button>
+</div>
+
+<!-- ================= 상품 상세 ================= -->
+<div class="sheet" id="detail" role="dialog" aria-modal="true" aria-labelledby="dName" hidden>
+  <div class="grabber" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <div>
+      <h2>상품 정보</h2>
+      <div class="sub" id="dSub">지오니아 셀렉션</div>
+    </div>
+    <button class="x-btn" id="detailClose" aria-label="닫기">×</button>
+  </div>
+  <div class="detail-body">
+    <div class="detail-grid">
+      <div class="detail-shot">
+        <span class="badge" id="dBadge" hidden></span>
+        <img id="dImg" src="img/01-knit.jpg" alt="" width="800" height="800">
+      </div>
+      <div class="detail-info">
+        <div class="cat" id="dCat">의류</div>
+        <h3 id="dName">상품명</h3>
+        <div class="dprice" id="dPrice">0원</div>
+        <p class="desc" id="dDesc"></p>
+        <ul class="specs" id="dSpecs"></ul>
+
+        <div class="opt" id="dColorWrap">
+          <div class="opt-label"><span>색상</span><span class="picked" id="dColorPick"></span></div>
+          <div class="chips" id="dColors" role="group" aria-label="색상 선택"></div>
+        </div>
+        <div class="opt" id="dSizeWrap">
+          <div class="opt-label"><span>사이즈</span><span class="picked" id="dSizePick"></span></div>
+          <div class="chips" id="dSizes" role="group" aria-label="사이즈 선택"></div>
+        </div>
+
+        <div class="qty-row">
+          <div class="opt-label" style="margin:0"><span>수량</span></div>
+          <div class="stepper">
+            <button id="dMinus" aria-label="수량 줄이기">−</button>
+            <div class="v" id="dQty">1</div>
+            <button id="dPlus" aria-label="수량 늘리기">+</button>
+          </div>
+          <div class="sum">합계 <b id="dSum">0원</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="detail-actions">
+    <button class="wish2" id="dWish" aria-pressed="false" aria-label="찜하기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="out" d="M12 20.4C12 20.4 3.6 15.1 3.6 9.1C3.6 6 6 3.7 8.7 3.7C10.3 3.7 11.4 4.5 12 5.4C12.6 4.5 13.7 3.7 15.3 3.7C18 3.7 20.4 6 20.4 9.1C20.4 15.1 12 20.4 12 20.4Z" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+    </button>
+    <button class="btn btn-primary btn-block" id="dAdd">장바구니 담기</button>
+  </div>
+</div>
+
+<!-- ================= 장바구니 ================= -->
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="grabber" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <div>
+      <h2 id="cartTitle">장바구니</h2>
+      <div class="sub" id="cartSub">담긴 상품 0개</div>
+    </div>
+    <button class="x-btn" id="cartClose" aria-label="닫기">×</button>
+  </div>
+
+  <div class="drawer-body" id="cartMain">
+    <div id="cartList"></div>
+    <div class="summary" id="cartSummary" hidden>
+      <div class="srow"><span>상품 금액</span><span class="v" id="sSub">0원</span></div>
+      <div class="srow"><span>배송비</span><span class="v" id="sShip">0원</span></div>
+      <p class="ship-hint" id="sHint" hidden></p>
+      <div class="srow total"><span>결제 예정 금액</span><span class="v" id="sTotal">0원</span></div>
+    </div>
+  </div>
+
+  <div class="drawer-foot" id="cartFoot">
+    <button class="btn btn-primary btn-block" id="orderBtn" disabled>주문 접수하기</button>
+    <p class="foot-note">5만원 이상 구매 시 배송비 무료 · 5만원 미만은 3,000원</p>
+  </div>
+
+  <div class="drawer-body" id="cartDone" hidden>
+    <div class="done">
+      <div class="tick">
+        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3>주문이 접수되었어요</h3>
+      <p class="no" id="doneNo">GIO-000000-0000</p>
+      <p class="note">미리보기 주문이라 실제 결제는 이루어지지 않아요. 실제 주문은 아래 버튼으로 단무지에게 부탁해 주세요.</p>
+      <div class="done-list" id="doneList"></div>
+    </div>
+  </div>
+
+  <div class="drawer-foot" id="doneFoot" hidden>
+    <div class="done-actions">
+      <a class="btn btn-primary btn-block" href="prompt:지오니아 쇼핑몰 장바구니 상품으로 주문 도와줘">단무지에게 주문 요청</a>
+      <button class="btn btn-line btn-block" id="doneAgain">계속 쇼핑하기</button>
+      <button class="btn btn-ghost btn-block" id="doneClear">장바구니 비우기</button>
+    </div>
+  </div>
+</aside>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CART_KEY = "gionia_cart";
+  var WISH_KEY = "gionia_wish";
+  var ORDER_KEY = "gionia_last_order";
+  var FREE_SHIP = 50000;
+  var SHIP_FEE = 3000;
+
+  var CATS = [
+    { id: "all", label: "전체" },
+    { id: "cloth", label: "의류" },
+    { id: "doll", label: "인형" },
+    { id: "acc", label: "액세서리" }
+  ];
+
+  var PRODUCTS = [
+    { id: "p01", cat: "cloth", name: "캐시미어 블렌드 니트", price: 68000, badge: "BEST", img: "img/01-knit.jpg",
+      colors: ["크림", "오트밀", "차콜"], sizes: ["S", "M", "L"],
+      desc: "부드러운 캐시미어 혼방 소재의 라운드넥 니트. 도톰하지만 가볍게 떨어져 겨울 데일리로 잘 어울려요.",
+      specs: ["캐시미어 30% · 울 40% · 나일론 30%", "핸드워시 또는 드라이클리닝", "S(55) · M(66) · L(77)"] },
+    { id: "p02", cat: "cloth", name: "린넨 셔츠 원피스", price: 79000, badge: "NEW", img: "img/02-dress.jpg",
+      colors: ["오트", "스카이", "버터"], sizes: ["S", "M"],
+      desc: "린넨 혼방 셔츠 카라 원피스. 벨트로 허리를 잡아 주면 단정하게, 풀면 편안하게 입을 수 있어요.",
+      specs: ["린넨 55% · 코튼 45%", "벨트 포함", "미디 기장 (약 112cm)"] },
+    { id: "p03", cat: "cloth", name: "데님 크롭 자켓", price: 88000, badge: "", img: "img/03-denim.jpg",
+      colors: ["연청", "중청"], sizes: ["S", "M", "L"],
+      desc: "허리선에서 끝나는 크롭 기장 데님 자켓. 어깨 패드 없이 자연스러운 실루엣이에요.",
+      specs: ["코튼 100% 데님", "앞 단추 여밈 · 가슴 포켓", "크롭 기장 (약 48cm)"] },
+    { id: "p04", cat: "cloth", name: "와이드 코튼 팬츠", price: 52000, badge: "", img: "img/04-pants.jpg",
+      colors: ["아이보리", "베이지", "블랙"], sizes: ["S", "M", "L"],
+      desc: "탄탄한 코튼 원단의 와이드 팬츠. 뒷허리 밴딩과 핀턱으로 편하게 떨어져요.",
+      specs: ["코튼 100%", "뒷허리 밴딩", "밑위 32cm · 총장 103cm"] },
+    { id: "p05", cat: "cloth", name: "플리츠 미디 스커트", price: 46000, badge: "NEW", img: "img/05-skirt.jpg",
+      colors: ["로즈", "샌드"], sizes: ["S", "M"],
+      desc: "잔주름 플리츠가 걸을 때마다 부드럽게 흔들리는 미디 스커트. 허리 밴딩으로 편안해요.",
+      specs: ["폴리에스터 100%", "허리 밴딩", "미디 기장 (약 74cm)"] },
+    { id: "p06", cat: "cloth", name: "오버핏 트렌치 코트", price: 129000, badge: "BEST", img: "img/06-trench.jpg",
+      colors: ["카멜", "차콜"], sizes: ["S", "M", "L"],
+      desc: "어깨선이 자연스럽게 떨어지는 오버핏 트렌치. 벨트를 묶거나 풀어 두 가지 실루엣으로 입어요.",
+      specs: ["울 30% · 폴리에스터 70%", "안감 있음 · 벨트 포함", "롱 기장 (약 105cm)"] },
+    { id: "p07", cat: "cloth", name: "골지 가디건 세트", price: 59000, badge: "", img: "img/07-cardigan.jpg",
+      colors: ["세이지", "크림", "모카"], sizes: ["FREE"],
+      desc: "골지 니트 가디건과 슬리브리스 세트. 함께 입어도, 따로 입어도 활용도가 높아요.",
+      specs: ["울 20% · 아크릴 80%", "가디건 + 슬리브리스 2종", "FREE (55~77)"] },
+    { id: "p08", cat: "cloth", name: "플로럴 쉬폰 블라우스", price: 42000, badge: "", img: "img/08-blouse.jpg",
+      colors: ["블러썸", "라벤더"], sizes: ["FREE"],
+      desc: "작은 꽃 프린트가 고운 쉬폰 블라우스. 퍼프 소매와 둥근 밑단이 사랑스러워요.",
+      specs: ["쉬폰 100% (안감 포함)", "퍼프 소매 · 뒤 지퍼", "FREE"] },
+
+    { id: "p09", cat: "doll", name: "복슬복슬 크림 곰인형", price: 32000, badge: "BEST", img: "img/09-bear.jpg",
+      colors: ["크림"], sizes: ["20cm", "35cm"],
+      desc: "고밀도 인형솜을 넣어 안아 주면 폭신한 크림 곰인형. 아이 방에도, 소파 위에도 잘 어울려요.",
+      specs: ["겉감 폴리에스터 · 고밀도 솜충전", "눈·코 안전 봉제", "20cm / 35cm"] },
+    { id: "p10", cat: "doll", name: "빈티지 리본 토끼인형", price: 28000, badge: "", img: "img/10-rabbit.jpg",
+      colors: ["로즈", "아이보리"], sizes: ["25cm"],
+      desc: "긴 귀에 빈티지 리본을 매단 토끼인형. 은은한 색감이 방 안을 포근하게 해 줘요.",
+      specs: ["겉감 코튼 혼방", "리본 탈착 가능", "25cm"] },
+    { id: "p11", cat: "doll", name: "미니 키링 푸들인형", price: 12000, badge: "NEW", img: "img/11-poodle.jpg",
+      colors: ["크림", "브라운"], sizes: ["9cm"],
+      desc: "가방 손잡이에 달기 좋은 미니 푸들 키링. 곱슬 털을 한 올 한 올 붙여 만들었어요.",
+      specs: ["폴리에스터 보아 · 금속 링", "무게 약 18g", "9cm"] },
+    { id: "p12", cat: "doll", name: "파스텔 알파카 쿠션인형", price: 36000, badge: "", img: "img/12-alpaca.jpg",
+      colors: ["라일락", "민트"], sizes: ["40cm"],
+      desc: "등을 기대기 좋은 납작한 알파카 쿠션인형. 파스텔 색감이 침실에 잘 어울려요.",
+      specs: ["겉감 벨보아 · 쿠션솜", "세탁기 약한 코스 가능", "40cm"] },
+    { id: "p13", cat: "doll", name: "핸드메이드 니트 고양이인형", price: 24000, badge: "", img: "img/13-cat.jpg",
+      colors: ["세이지", "오트"], sizes: ["22cm"],
+      desc: "한 땀 한 땀 뜬 니트 고양이인형. 수작업이라 표정이 조금씩 달라요.",
+      specs: ["면 니트 · 솜충전", "핸드메이드 (수작업)", "22cm"] },
+    { id: "p14", cat: "doll", name: "잠자는 아기 사슴인형", price: 26000, badge: "", img: "img/14-fawn.jpg",
+      colors: ["샌드", "브라운"], sizes: ["28cm"],
+      desc: "눈을 감고 잠든 아기 사슴 인형. 엎드린 자세라 침대 머리맡에 두기 좋아요.",
+      specs: ["겉감 폴리에스터 · 솜충전", "눈 감은 자수 표정", "28cm"] },
+
+    { id: "p15", cat: "acc", name: "담수진주 드롭 이어링", price: 38000, badge: "BEST", img: "img/15-earring.jpg",
+      colors: ["골드", "실버"], sizes: [],
+      desc: "담수진주 두 알이 살랑 흔들리는 드롭 이어링. 14K 골드 도금으로 은은하게 빛나요.",
+      specs: ["925 실버 · 14K 골드 도금", "담수진주 6mm · 9mm", "무게 약 3g (한 짝)"] },
+    { id: "p16", cat: "acc", name: "실버 하트 펜던트 목걸이", price: 45000, badge: "NEW", img: "img/16-necklace.jpg",
+      colors: ["실버"], sizes: ["42cm", "47cm"],
+      desc: "매끈하게 다듬은 925 실버 하트 펜던트. 데일리로 매일 착용하기 좋은 두께예요.",
+      specs: ["925 실버", "체인 길이 조절 42 / 47cm", "펜던트 2.2cm"] },
+    { id: "p17", cat: "acc", name: "새틴 빅 스크런치 세트", price: 18000, badge: "", img: "img/17-scrunchie.jpg",
+      colors: ["샴페인", "로즈", "세이지"], sizes: [],
+      desc: "새틴 원단으로 만든 큰 스크런치 3종 세트. 머리카락 자국이 적게 남아요.",
+      specs: ["새틴 폴리에스터", "3종 세트 (색상별 1개)", "지름 약 13cm"] },
+    { id: "p18", cat: "acc", name: "미니 레더 크로스백", price: 62000, badge: "", img: "img/18-bag.jpg",
+      colors: ["탄", "블랙"], sizes: [],
+      desc: "소가죽 미니 크로스백. 휴대폰과 지갑이 넉넉히 들어가고 스트랩 길이를 조절할 수 있어요.",
+      specs: ["소가죽 · 폴리 안감", "스트랩 길이 조절 (최대 120cm)", "가로 20cm · 세로 15cm"] },
+    { id: "p19", cat: "acc", name: "체크 울 머플러", price: 34000, badge: "", img: "img/19-scarf.jpg",
+      colors: ["네이비 체크", "카멜 체크"], sizes: [],
+      desc: "울 혼방 체크 머플러. 폭이 넉넉해 목에 두르거나 어깨에 걸쳐도 따뜻해요.",
+      specs: ["울 70% · 아크릴 30%", "폭 60cm · 길이 180cm", "양끝 프린지"] },
+    { id: "p20", cat: "acc", name: "자개 헤어핀 3종 세트", price: 22000, badge: "", img: "img/20-hairpin.jpg",
+      colors: ["펄", "로즈", "그린"], sizes: [],
+      desc: "자개를 한 조각씩 올린 핸드메이커 헤어핀 세트. 빛에 따라 색이 은은하게 달라져요.",
+      specs: ["자개 · 메탈 클립", "3종 세트", "길이 약 7cm"] }
+  ];
+
+  var state = {
+    cat: "all",
+    sort: "rec",
+    q: "",
+    wishOnly: false,
+    cart: [],
+    wish: [],
+    detail: null,
+    open: null,
+    order: null
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+  var won = function (n) { return num(n) + "원"; };
+  var catLabel = function (c) {
+    for (var i = 0; i < CATS.length; i++) if (CATS[i].id === c) return CATS[i].label;
+    return "";
+  };
+  var byId = function (id) {
+    for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+    return null;
+  };
+
+  /* ---------- storage ---------- */
+  function readJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return v == null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(state.cart)); } catch (e) {}
+  }
+  function saveWish() {
+    try { localStorage.setItem(WISH_KEY, JSON.stringify(state.wish)); } catch (e) {}
+  }
+  function saveOrder() {
+    try { localStorage.setItem(ORDER_KEY, JSON.stringify(state.order)); } catch (e) {}
+  }
+
+  function load() {
+    var cart = readJSON(CART_KEY, []);
+    if (Array.isArray(cart)) {
+      state.cart = cart.filter(function (l) { return l && byId(l.id) && l.qty > 0; }).map(function (l) {
+        return { key: l.key || lineKey(l), id: l.id, color: l.color || "", size: l.size || "", qty: Math.max(1, parseInt(l.qty, 10) || 1) };
+      });
+    }
+    var wish = readJSON(WISH_KEY, []);
+    if (Array.isArray(wish)) {
+      state.wish = wish.filter(function (id) { return !!byId(id); });
+    }
+  }
+
+  /* ---------- cart helpers ---------- */
+  function lineKey(l) { return [l.id, l.color || "-", l.size || "-"].join("|"); }
+  function cartCount() {
+    return state.cart.reduce(function (a, l) { return a + l.qty; }, 0);
+  }
+  function cartSubtotal() {
+    return state.cart.reduce(function (a, l) {
+      var p = byId(l.id);
+      return a + (p ? p.price * l.qty : 0);
+    }, 0);
+  }
+  function shipFee(sub) { return sub === 0 ? 0 : (sub >= FREE_SHIP ? 0 : SHIP_FEE); }
+
+  /* ---------- wish ---------- */
+  function isWished(id) { return state.wish.indexOf(id) > -1; }
+  function setWish(id, on) {
+    var i = state.wish.indexOf(id);
+    if (on && i < 0) state.wish.push(id);
+    if (!on && i > -1) state.wish.splice(i, 1);
+    saveWish();
+  }
+
+  /* ---------- header / counts ---------- */
+  function syncChrome() {
+    var cc = cartCount();
+    var wc = state.wish.length;
+    $("cartCount").textContent = cc;
+    $("cartCount").className = "n" + (cc ? "" : " zero");
+    $("wishCount").textContent = wc;
+    $("wishCount").className = "n" + (wc ? "" : " zero");
+    $("wishBtn").setAttribute("aria-pressed", state.wishOnly ? "true" : "false");
+    if ($("barCount")) {
+      $("barCount").textContent = cc;
+      $("barCount").className = "bc" + (cc ? "" : " zero");
+    }
+
+    var bar = $("cartbar");
+    if (cc > 0 && state.open !== "cart" && state.open !== "detail") {
+      bar.classList.add("on");
+      $("cbCount").textContent = cc + "개 담음";
+      $("cbTotal").textContent = won(cartSubtotal());
+    } else {
+      bar.classList.remove("on");
+    }
+  }
+
+  /* ---------- grid ---------- */
+  function matches(p) {
+    if (state.cat !== "all" && p.cat !== state.cat) return false;
+    if (state.wishOnly && !isWished(p.id)) return false;
+    var q = state.q.trim().toLowerCase();
+    if (q) {
+      var hay = (p.name + " " + catLabel(p.cat) + " " + p.desc + " " + (p.colors || []).join(" ") + " " + (p.sizes || []).join(" ")).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  }
+
+  function visible() {
+    var list = PRODUCTS.filter(matches);
+    if (state.sort === "low") list.sort(function (a, b) { return a.price - b.price; });
+    else if (state.sort === "high") list.sort(function (a, b) { return b.price - a.price; });
+    return list;
+  }
+
+  function cardHTML(p) {
+    var badge = p.badge ? '<span class="badge ' + (p.badge === "NEW" ? "new" : "") + '">' + p.badge + "</span>" : "";
+    var on = isWished(p.id);
+    return '' +
+      '<article class="card">' +
+        '<button class="card-hit" data-open="' + p.id + '" aria-label="' + p.name + " 상세 보기\">" +
+          '<span class="shot">' +
+            badge +
+            '<img src="' + p.img + '" alt="' + p.name + '" width="800" height="800" loading="lazy" decoding="async">' +
+          "</span>" +
+        "</button>" +
+        '<button class="wish" data-wish="' + p.id + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + p.name + " 찜하기\">" +
+          '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+            '<path d="M12 20.4C12 20.4 3.6 15.1 3.6 9.1C3.6 6 6 3.7 8.7 3.7C10.3 3.7 11.4 4.5 12 5.4C12.6 4.5 13.7 3.7 15.3 3.7C18 3.7 20.4 6 20.4 9.1C20.4 15.1 12 20.4 12 20.4Z" fill="none" stroke="currentColor" stroke-width="1.9"/>' +
+            '<path class="fill" d="M12 20.4C12 20.4 3.6 15.1 3.6 9.1C3.6 6 6 3.7 8.7 3.7C10.3 3.7 11.4 4.5 12 5.4C12.6 4.5 13.7 3.7 15.3 3.7C18 3.7 20.4 6 20.4 9.1C20.4 15.1 12 20.4 12 20.4Z" fill="currentColor"/>' +
+          "</svg>" +
+        "</button>" +
+        '<div class="meta">' +
+          '<div class="cat">' + catLabel(p.cat) + "</div>" +
+          '<h3 class="name">' + p.name + "</h3>" +
+          '<div class="price">' + num(p.price) + '<span class="won">원</span></div>' +
+        "</div>" +
+      "</article>";
+  }
+
+  function renderGrid() {
+    var list = visible();
+    var grid = $("grid");
+    if (!list.length) {
+      var msg = state.wishOnly
+        ? '<div class="empty"><h3>찜한 상품이 없어요</h3><p>마음에 드는 상품의 하트를 눌러 모아 보세요.</p><button class="btn btn-line" data-reset="1">전체 상품 보기</button></div>'
+        : '<div class="empty"><h3>찾는 상품이 없어요</h3><p>다른 검색어나 카테고리로 찾아보세요.</p><button class="btn btn-line" data-reset="1">전체 상품 보기</button></div>';
+      grid.innerHTML = msg;
+      grid.style.display = "block";
+      $("count").innerHTML = '총 <b>0</b>개 상품';
+      return;
+    }
+    grid.style.display = "grid";
+    grid.innerHTML = list.map(cardHTML).join("");
+    $("count").innerHTML = '총 <b>' + list.length + "</b>개 상품";
+  }
+
+  function renderTabs() {
+    var counts = { all: PRODUCTS.length, cloth: 0, doll: 0, acc: 0 };
+    PRODUCTS.forEach(function (p) { counts[p.cat]++; });
+    $("tabs").innerHTML = CATS.map(function (c) {
+      return '<button class="tab" data-cat="' + c.id + '" aria-pressed="' + (state.cat === c.id ? "true" : "false") + '">' +
+        c.label + '<span class="c">' + counts[c.id] + "</span></button>";
+    }).join("");
+  }
+
+  /* ---------- detail ---------- */
+  function openDetail(id) {
+    var p = byId(id);
+    if (!p) return;
+    state.detail = {
+      id: p.id,
+      color: p.colors && p.colors.length ? p.colors[0] : "",
+      size: p.sizes && p.sizes.length ? p.sizes[0] : "",
+      qty: 1
+    };
+    $("dImg").src = p.img;
+    $("dImg").alt = p.name;
+    $("dCat").textContent = catLabel(p.cat);
+    $("dName").textContent = p.name;
+    $("dSub").textContent = catLabel(p.cat) + " · " + (p.badge ? p.badge : "지오니아 셀렉션");
+    $("dPrice").textContent = won(p.price);
+    $("dDesc").textContent = p.desc;
+    $("dSpecs").innerHTML = (p.specs || []).map(function (s) { return "<li>" + s + "</li>"; }).join("");
+
+    var badge = $("dBadge");
+    if (p.badge) { badge.hidden = false; badge.textContent = p.badge; badge.className = "badge" + (p.badge === "NEW" ? " new" : ""); }
+    else { badge.hidden = true; }
+
+    $("dColorWrap").hidden = !(p.colors && p.colors.length);
+    $("dSizeWrap").hidden = !(p.sizes && p.sizes.length);
+    $("dColors").innerHTML = (p.colors || []).map(function (c) {
+      return '<button class="chip" data-color="' + c + '" aria-pressed="' + (c === state.detail.color ? "true" : "false") + '">' + c + "</button>";
+    }).join("");
+    $("dSizes").innerHTML = (p.sizes || []).map(function (c) {
+      return '<button class="chip" data-size="' + c + '" aria-pressed="' + (c === state.detail.size ? "true" : "false") + '">' + c + "</button>";
+    }).join("");
+    $("dColorPick").textContent = state.detail.color || "";
+    $("dSizePick").textContent = state.detail.size || "";
+    $("dWish").setAttribute("aria-pressed", isWished(p.id) ? "true" : "false");
+    renderDetailQty();
+    show("detail");
+  }
+
+  function renderDetailQty() {
+    var p = byId(state.detail.id);
+    if (!p) return;
+    $("dQty").textContent = state.detail.qty;
+    $("dSum").textContent = won(p.price * state.detail.qty);
+    $("dMinus").disabled = state.detail.qty <= 1;
+  }
+
+  function addFromDetail() {
+    var d = state.detail;
+    if (!d) return;
+    var p = byId(d.id);
+    if (!p) return;
+    var l = { id: d.id, color: d.color, size: d.size, qty: d.qty };
+    var key = lineKey(l);
+    var found = null;
+    for (var i = 0; i < state.cart.length; i++) if (state.cart[i].key === key) found = state.cart[i];
+    if (found) found.qty = Math.min(99, found.qty + d.qty);
+    else state.cart.push({ key: key, id: l.id, color: l.color, size: l.size, qty: d.qty });
+    saveCart();
+    syncChrome();
+    renderCart();
+    hide();
+    toast(p.name + "을(를) 장바구니에 담았어요");
+  }
+
+  /* ---------- cart ---------- */
+  function renderCart() {
+    var list = $("cartList");
+    var sub = cartSubtotal();
+    var cc = cartCount();
+    $("cartSub").textContent = "담긴 상품 " + cc + "개";
+
+    if (!state.cart.length) {
+      list.innerHTML = '<div class="cart-empty"><div class="em">장바구니가 비어 있어요</div><p>마음에 드는 상품을 골라 담아 보세요.</p><button class="btn btn-line" data-closecart="1">상품 보러 가기</button></div>';
+      $("cartSummary").hidden = true;
+      $("orderBtn").disabled = true;
+      $("orderBtn").textContent = "주문 접수하기";
+      return;
+    }
+
+    list.innerHTML = state.cart.map(function (l) {
+      var p = byId(l.id);
+      if (!p) return "";
+      var opt = [l.color, l.size].filter(function (x) { return x; }).join(" · ");
+      return '<div class="citem" data-line="' + l.key + '">' +
+        '<img src="' + p.img + '" alt="" width="74" height="92" loading="lazy">' +
+        '<div class="ci-main">' +
+          '<p class="ci-name">' + p.name + "</p>" +
+          (opt ? '<p class="ci-opt">' + opt + "</p>" : "") +
+          '<div class="ci-bottom">' +
+            '<div class="mini-step">' +
+              '<button data-dec="' + l.key + '" aria-label="수량 줄이기">−</button>' +
+              '<span class="v">' + l.qty + "</span>" +
+              '<button data-inc="' + l.key + '" aria-label="수량 늘리기">+</button>' +
+            "</div>" +
+            '<button class="ci-del" data-del="' + l.key + '">삭제</button>' +
+            '<span class="ci-price">' + won(p.price * l.qty) + "</span>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+
+    var ship = shipFee(sub);
+    $("sSub").textContent = won(sub);
+    $("sShip").textContent = ship === 0 ? "무료" : won(ship);
+    $("sTotal").textContent = won(sub + ship);
+    var hint = $("sHint");
+    if (sub > 0 && sub < FREE_SHIP) {
+      hint.hidden = false;
+      hint.textContent = won(FREE_SHIP - sub) + " 더 담으면 무료배송이에요";
+    } else {
+      hint.hidden = true;
+    }
+    $("cartSummary").hidden = false;
+    $("orderBtn").disabled = false;
+    $("orderBtn").textContent = "주문 접수하기 · " + won(sub + ship);
+  }
+
+  function changeQty(key, delta) {
+    for (var i = 0; i < state.cart.length; i++) {
+      if (state.cart[i].key === key) {
+        state.cart[i].qty = Math.max(0, Math.min(99, state.cart[i].qty + delta));
+        if (state.cart[i].qty === 0) state.cart.splice(i, 1);
+        break;
+      }
+    }
+    saveCart();
+    syncChrome();
+    renderCart();
+  }
+  function removeLine(key) {
+    state.cart = state.cart.filter(function (l) { return l.key !== key; });
+    saveCart();
+    syncChrome();
+    renderCart();
+  }
+
+  /* ---------- order ---------- */
+  function placeOrder() {
+    if (!state.cart.length) return;
+    var sub = cartSubtotal();
+    var ship = shipFee(sub);
+    var d = new Date();
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var no = "GIO-" + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + String(Math.floor(Math.random() * 9000) + 1000);
+    state.order = {
+      no: no,
+      at: d.toISOString(),
+      items: state.cart.map(function (l) {
+        var p = byId(l.id);
+        return { id: l.id, name: p.name, color: l.color, size: l.size, qty: l.qty, price: p.price, amount: p.price * l.qty };
+      }),
+      subtotal: sub,
+      shipping: ship,
+      total: sub + ship
+    };
+    saveOrder();
+
+    $("doneNo").textContent = no;
+    $("doneList").innerHTML = state.order.items.map(function (it) {
+      var opt = [it.color, it.size].filter(function (x) { return x; }).join(" · ");
+      return '<div class="dl"><span><b>' + it.name + "</b>" + (opt ? " · " + opt : "") + " × " + it.qty + "</span><span>" + won(it.amount) + "</span></div>";
+    }).join("") +
+      '<div class="dl"><span>상품 금액</span><span>' + won(sub) + "</span></div>" +
+      '<div class="dl"><span>배송비</span><span>' + (ship === 0 ? "무료" : won(ship)) + "</span></div>" +
+      '<div class="dl"><span><b>결제 예정 금액</b></span><span><b>' + won(sub + ship) + "</b></span></div>";
+
+    $("cartMain").hidden = true;
+    $("cartFoot").hidden = true;
+    $("cartDone").hidden = false;
+    $("doneFoot").hidden = false;
+    $("cartDone").scrollTop = 0;
+  }
+
+  function backToCart() {
+    $("cartDone").hidden = true;
+    $("doneFoot").hidden = true;
+    $("cartMain").hidden = false;
+    $("cartFoot").hidden = false;
+    renderCart();
+  }
+
+  /* ---------- open / close ---------- */
+  function show(which) {
+    state.open = which;
+    var scrim = $("scrim");
+    scrim.hidden = false;
+    requestAnimationFrame(function () { scrim.classList.add("on"); });
+    if (which === "detail") {
+      var d = $("detail");
+      d.hidden = false;
+      requestAnimationFrame(function () { d.classList.add("on"); });
+      $("detailClose").focus({ preventScroll: true });
+    } else {
+      var c = $("cart");
+      c.hidden = false;
+      requestAnimationFrame(function () { c.classList.add("on"); });
+    }
+    document.body.classList.add("locked");
+    syncChrome();
+  }
+
+  function hide() {
+    var scrim = $("scrim");
+    scrim.classList.remove("on");
+    ["detail", "cart"].forEach(function (id) {
+      var el = $(id);
+      el.classList.remove("on");
+    });
+    setTimeout(function () {
+      $("detail").hidden = true;
+      $("cart").hidden = true;
+      scrim.hidden = true;
+    }, 260);
+    state.open = null;
+    if ($("cartDone").hidden === false) backToCart();
+    document.body.classList.remove("locked");
+    syncChrome();
+  }
+
+  function openCart() {
+    backToCart();
+    renderCart();
+    show("cart");
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("on"); }, 2200);
+  }
+
+  /* ---------- events ---------- */
+  $("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cat]");
+    if (!b) return;
+    state.cat = b.getAttribute("data-cat");
+    renderTabs();
+    renderGrid();
+  });
+
+  document.querySelector(".sorts").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sort]");
+    if (!b) return;
+    state.sort = b.getAttribute("data-sort");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-sort]"), function (x) {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    renderGrid();
+  });
+
+  var qTimer = null;
+  $("q").addEventListener("input", function (e) {
+    var v = e.target.value;
+    $("searchWrap").classList.toggle("has-q", !!v);
+    if (qTimer) clearTimeout(qTimer);
+    qTimer = setTimeout(function () {
+      state.q = v;
+      renderGrid();
+    }, 120);
+  });
+  $("qClear").addEventListener("click", function () {
+    $("q").value = "";
+    state.q = "";
+    $("searchWrap").classList.remove("has-q");
+    renderGrid();
+    $("q").focus();
+  });
+
+  $("wishBtn").addEventListener("click", function () {
+    state.wishOnly = !state.wishOnly;
+    syncChrome();
+    renderGrid();
+    if (state.wishOnly) toast("찜한 상품만 보고 있어요");
+    document.querySelector(".rule .txt").textContent = state.wishOnly ? "찜한 상품" : "전체 상품";
+  });
+
+  $("grid").addEventListener("click", function (e) {
+    var w = e.target.closest("[data-wish]");
+    if (w) {
+      var id = w.getAttribute("data-wish");
+      var on = !isWished(id);
+      setWish(id, on);
+      w.setAttribute("aria-pressed", on ? "true" : "false");
+      syncChrome();
+      if (state.wishOnly) renderGrid();
+      toast(on ? "찜한 상품에 담았어요" : "찜을 해제했어요");
+      return;
+    }
+    var o = e.target.closest("[data-open]");
+    if (o) { openDetail(o.getAttribute("data-open")); return; }
+    var r = e.target.closest("[data-reset]");
+    if (r) {
+      state.wishOnly = false;
+      state.cat = "all";
+      state.q = "";
+      $("q").value = "";
+      $("searchWrap").classList.remove("has-q");
+      document.querySelector(".rule .txt").textContent = "전체 상품";
+      renderTabs();
+      renderGrid();
+      syncChrome();
+    }
+  });
+
+  /* detail */
+  $("detailClose").addEventListener("click", hide);
+  $("dColors").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-color]");
+    if (!b) return;
+    state.detail.color = b.getAttribute("data-color");
+    Array.prototype.forEach.call(this.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    $("dColorPick").textContent = state.detail.color;
+  });
+  $("dSizes").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-size]");
+    if (!b) return;
+    state.detail.size = b.getAttribute("data-size");
+    Array.prototype.forEach.call(this.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    $("dSizePick").textContent = state.detail.size;
+  });
+  $("dMinus").addEventListener("click", function () {
+    if (state.detail.qty > 1) { state.detail.qty--; renderDetailQty(); }
+  });
+  $("dPlus").addEventListener("click", function () {
+    if (state.detail.qty < 99) { state.detail.qty++; renderDetailQty(); }
+  });
+  $("dWish").addEventListener("click", function () {
+    var id = state.detail.id;
+    var on = !isWished(id);
+    setWish(id, on);
+    this.setAttribute("aria-pressed", on ? "true" : "false");
+    syncChrome();
+    toast(on ? "찜한 상품에 담았어요" : "찜을 해제했어요");
+  });
+  $("dAdd").addEventListener("click", addFromDetail);
+
+  /* cart */
+  $("cartBtn").addEventListener("click", openCart);
+  $("barCart").addEventListener("click", openCart);
+  $("cbOpen").addEventListener("click", openCart);
+  $("cartClose").addEventListener("click", hide);
+  $("orderBtn").addEventListener("click", placeOrder);
+  $("doneAgain").addEventListener("click", function () { hide(); });
+  $("doneClear").addEventListener("click", function () {
+    state.cart = [];
+    saveCart();
+    syncChrome();
+    backToCart();
+    renderCart();
+    toast("장바구니를 비웠어요");
+  });
+
+  $("cartList").addEventListener("click", function (e) {
+    var inc = e.target.closest("[data-inc]");
+    if (inc) { changeQty(inc.getAttribute("data-inc"), 1); return; }
+    var dec = e.target.closest("[data-dec]");
+    if (dec) { changeQty(dec.getAttribute("data-dec"), -1); return; }
+    var del = e.target.closest("[data-del]");
+    if (del) { removeLine(del.getAttribute("data-del")); return; }
+    var back = e.target.closest("[data-closecart]");
+    if (back) { hide(); }
+  });
+
+  $("scrim").addEventListener("click", hide);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && state.open) hide();
+  });
+
+  /* ---------- start ---------- */
+  load();
+  renderTabs();
+  renderGrid();
+  renderCart();
+  syncChrome();
+})();
+</script>
+</body>
+</html>
