@@ -487,7 +487,7 @@
 
   <footer class="site">
     <div><b>지오니아 · GIONIA</b> — 옷, 인형, 액세서리를 고르는 작은 셀렉트 숍</div>
-    <div>문의는 단무지에게 말씀해 주세요. 이 화면은 미리보기용 쇼핑몰입니다.</div>
+    <div>주문·상품 문의는 문자로 010-3914-4860에 보내 주세요. 이 화면은 미리보기용 쇼핑몰입니다.</div>
   </footer>
 </main>
 
@@ -584,14 +584,14 @@
       </div>
       <h3>주문이 접수되었어요</h3>
       <p class="no" id="doneNo">GIO-000000-0000</p>
-      <p class="note">미리보기 주문이라 실제 결제는 이루어지지 않아요. 실제 주문은 아래 버튼으로 단무지에게 부탁해 주세요.</p>
+      <p class="note">미리보기 주문이라 실제 결제는 이루어지지 않아요. 아래 <b>문자 문의하기</b> 버튼을 누르면 주문 내역이 문자로 준비돼요.</p>
       <div class="done-list" id="doneList"></div>
     </div>
   </div>
 
   <div class="drawer-foot" id="doneFoot" hidden>
     <div class="done-actions">
-      <a class="btn btn-primary btn-block" href="prompt:지오니아 쇼핑몰 장바구니 상품으로 주문 도와줘">단무지에게 주문 요청</a>
+      <a class="btn btn-primary btn-block" id="doneSms" href="sms:01039144860">📱 문자 문의하기 (010-3914-4860)</a>
       <button class="btn btn-line btn-block" id="doneAgain">계속 쇼핑하기</button>
       <button class="btn btn-ghost btn-block" id="doneClear">장바구니 비우기</button>
     </div>
@@ -1012,6 +1012,19 @@
   }
 
   /* ---------- order ---------- */
+  function orderMessage() {
+    var o = state.order;
+    if (!o) return "";
+    var lines = ["[지오니아 주문 문의]", "주문번호: " + o.no, "주문 상품:"];
+    o.items.forEach(function (it) {
+      var opt = [it.color, it.size].filter(function (x) { return x; }).join(" · ");
+      lines.push("- " + it.name + (opt ? " (" + opt + ")" : "") + " × " + it.qty + " · " + won(it.amount));
+    });
+    lines.push("상품 금액: " + won(o.subtotal));
+    lines.push("배송비: " + (o.shipping === 0 ? "무료" : won(o.shipping)));
+    lines.push("결제 예정 금액: " + won(o.total));
+    return lines.join("\n");
+  }
   function placeOrder() {
     if (!state.cart.length) return;
     var sub = cartSubtotal();
@@ -1032,6 +1045,7 @@
     };
     saveOrder();
 
+    $("doneSms").setAttribute("href", "sms:01039144860?body=" + encodeURIComponent(orderMessage()));
     $("doneNo").textContent = no;
     $("doneList").innerHTML = state.order.items.map(function (it) {
       var opt = [it.color, it.size].filter(function (x) { return x; }).join(" · ");
